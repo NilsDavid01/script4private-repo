@@ -2,6 +2,14 @@
 
 # Complete script to download private GitHub repo, install dependencies, and launch server
 # Repository: https://github.com/NilsDavid01/PrivateWebApp.git
+if [ "$(id -u)" -eq 0 ]; then
+    # Additional check to make sure it's actually root, not just sudo
+    if [ -z "$SUDO_USER" ]; then
+        echo "Error: This script cannot be run by the root user."
+        echo "Please run this script as a regular user (sudo is allowed)."
+        exit 1
+    fi
+fi
 
 set -e  # Exit on error
 
